@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Big Data · Chapter 2 Quiz</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#17243a;font:16px/1.65 system-ui,sans-serif}main{max-width:850px;margin:32px auto;padding:0 18px}header{background:#142b4a;color:white;padding:28px;border-radius:18px;margin-bottom:18px}header p{margin:0;color:#bdd3ec}h1{font-size:clamp(24px,5vw,34px);margin:4px 0}h2{font-size:21px;line-height:1.55}section{background:white;border:1px solid #dbe3ed;border-radius:16px;padding:24px;margin:14px 0}button,input{font:inherit}button{border:1px solid #b7c7db;background:white;color:#17365d;border-radius:9px;padding:10px 16px;cursor:pointer}button.primary{background:#2059ad;color:white;border-color:#2059ad}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #70a6ef;outline-offset:3px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.muted{color:#52647a;font-size:14px}.track{height:10px;background:#e5edf6;border-radius:20px;overflow:hidden;margin:10px 0}.fill{height:100%;background:#2059ad;transition:width .2s}.choice{display:flex;align-items:flex-start;gap:12px;border:1px solid #dbe3ed;border-radius:10px;padding:14px;margin:10px 0;cursor:pointer}.choice:has(input:checked){background:#edf5ff;border-color:#2059ad}.choice input{margin-top:6px;accent-color:#2059ad;flex-shrink:0}input[type=text]{width:100%;border:1px solid #aabbd0;border-radius:9px;padding:13px}.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.nav button{padding:6px 12px}.nav .answered{background:#e4edf9}.nav .current{border:2px solid #2059ad}.correct{border-left:5px solid #16805c}.wrong{border-left:5px solid #b93838}.correct strong{color:#126c4e}.wrong strong{color:#a52727}.score{font-size:42px;font-weight:750;color:#2059ad}.tag{background:#e9eff7;border-radius:7px;padding:4px 10px;font-size:14px}.source{border-top:1px solid #e2e8f0;padding-top:10px;overflow-wrap:anywhere}[hidden]{display:none!important}@media(max-width:520px){main{margin:14px auto;padding:0 10px}section,header{padding:16px}.row button{flex:1}h2{font-size:19px}}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:#2059ad;white-space:nowrap}
+</style></head><body><main><header><p>CSI 4121 · EXAM BUILDER</p><h1>Big Data Chapter 2</h1><p>Big Data Storage Concepts · 시험 대비 퀴즈</p></header><section id="quiz"><div class="row"><span id="mode" class="tag"></span><span id="progress" aria-live="polite"></span><span class="timer">경과 시간 <span id="timer" role="timer">00:00:00</span></span></div><div class="track" role="progressbar" aria-label="답안 작성 진행률" aria-valuemin="0" aria-valuemax="100" id="bar"><div class="fill" id="fill"></div></div><div id="nav" class="nav" aria-label="문항 이동"></div><p id="meta" class="muted"></p><h2 id="question"></h2><div id="answers"></div><p class="muted">각 문항 10점 · 제출 전에는 정답이 표시되지 않습니다.</p><div class="row"><button id="prev">이전 문제</button><button id="next">다음 문제</button><button id="submit" class="primary">답안 제출</button></div></section><div id="results" hidden></div><section class="row"><span class="muted">원본 PDF 기준 페이지 · 인터넷 연결 불필요</span><button id="reset">전체 초기화</button></section></main><script>
+'use strict';
+const Q=[
+  {
+    "d": "중",
+    "q": "Google의 Production Storage Cluster 관측 결과를 정확하게 해석한 것은?",
+    "a": 1,
+    "e": "Storage Cell당 1,000~7,000개 노드가 있으며, 15분을 초과한 비가용성 사건은 전체 노드 비가용성 사건의 10% 미만이다. 이는 노드 전체의 비율이나 서비스 중단 시간의 비율이 아니다.",
+    "p": 20,
+    "t": "Node Failures Are Normal at Scale",
+    "o": [
+      "Storage Cell당 100~700개 노드가 존재했다.",
+      "Storage Cell당 1,000~7,000개 노드가 존재했고 노드 비가용성 사건 중 15분 초과 사건은 10% 미만이었다.",
+      "전체 노드의 10% 미만만 비가용성 사건을 경험했다.",
+      "비가용성 사건 중 90% 이상이 15분을 초과했다.",
+      "전체 서비스 운영 시간의 10%가 중단되었다."
+    ]
+  },
+  {
+    "d": "중",
+    "q": "LinkedIn의 HDFS 운영 사례에서 데이터 규모, 객체 수, 최대 클러스터의 DataNode 수를 바르게 연결한 것은?",
+    "a": 3,
+    "e": "강의자료는 저장 데이터 약 5 EB, 객체 약 10B(100억 개), 최대 클러스터의 DataNode 10,000개 이상을 제시한다.",
+    "p": 34,
+    "t": "What Does a Real HDFS Cluster Look Like?",
+    "o": [
+      "약 5 PB / 약 10B / 10,000+",
+      "약 5 EB / 약 10M / 10,000+",
+      "약 5 EB / 약 10B / 1,000+",
+      "약 5 EB / 약 10B / 10,000+",
+      "약 500 PB / 약 10B / 100,000+"
+    ]
+  },
+  {
+    "d": "상",
+    "q": "강의자료의 ChatGPT 사례에는 storage requests 70M+/sec와 API tokens 15B+/minute가 제시된다. 두 지표의 시간 단위를 초 단위로 맞추어 비교한 해석으로 가장 타당한 것은?",
+    "o": [
+      "15B+/minute는 250M+/sec에 해당하지만, token과 storage request는 서로 다른 측정 단위이므로 요청당 token 수를 이 두 값만으로 확정할 수 없다.",
+      "15B+/minute는 15M+/sec이므로 storage request보다 작다.",
+      "15B+/minute는 900B+/sec에 해당한다.",
+      "두 지표를 나누면 모든 storage request가 정확히 같은 수의 token을 처리함이 증명된다.",
+      "70M+/sec와 15B+/minute는 시간 단위가 다르므로 같은 시간 단위로 환산할 수 없다."
+    ],
+    "a": 0,
+    "e": "15 billion ÷ 60 = 250 million이므로 15B+/minute는 250M+/sec로 환산한다. 슬라이드의 지표는 각각 storage requests와 API tokens이고 +가 붙은 규모 수치이다. 동일 작업에 대한 일대일 대응이나 정확한 요청당 token 수는 제시되지 않았다.",
+    "p": 25,
+    "t": "How Big Is the Traffic? GitHub vs. ChatGPT"
+  },
+  {
+    "d": "상",
+    "q": "데이터를 저장하는 기존 플랫폼에 용량을 두 배로 늘렸지만 동일한 workload의 처리 성능과 운영 효율이 크게 저하되었다. 강의자료의 Scalability 정의에 비추어 가장 타당한 판단은?",
+    "a": 4,
+    "e": "Scalability는 증가하는 저장 용량 요구를 충족하면서 성능과 효율을 유지하는 능력이다. 용량 증가만으로 정의를 충족했다고 판단할 수 없다.",
+    "p": "38–39",
+    "t": "Scaling Up and Scaling Out Storage / Why Storage Scalability Matters",
+    "o": [
+      "용량이 증가했으므로 성능과 효율에 관계없이 확장성이 입증되었다.",
+      "성능 저하는 확장성 정의와 관련이 없고 효율만 중요하다.",
+      "운영 효율 저하는 확장성 정의와 관련이 없고 용량만 중요하다.",
+      "노드 수를 알면 성능과 효율을 확인하지 않고 확장성을 판단할 수 있다.",
+      "용량은 늘었지만 성능과 효율 유지 조건이 충족되지 않아 확장성이 입증되었다고 보기 어렵다."
+    ]
+  },
+  {
+    "d": "상",
+    "q": "강의자료의 Discord 사례는 하루 40억 개 메시지를 처리한다. 일평균을 24시간 전체에 대해 계산한다면, 평균 초당 메시지 수와 peak traffic에 대한 해석으로 가장 타당한 것은?",
+    "a": 0,
+    "e": "40억 ÷ 86,400 ≈ 46,296이므로 약 46,000개/초이다. 슬라이드는 peak traffic이 일평균보다 훨씬 높을 수 있다고 설명한다. 복제본 개수는 이 메시지 유입률 계산에 곱하지 않는다.",
+    "p": 32,
+    "t": "Sharding + Replication at Discord Scale",
+    "o": [
+      "약 46,000개/초이며 peak traffic은 이보다 훨씬 높을 수 있다.",
+      "약 46,000개/초이며 peak traffic은 반드시 이 값과 같다.",
+      "약 46,000개/초이며 peak traffic은 이 값을 넘을 수 없다.",
+      "약 138,000개/초이며 이는 복제본 3개를 고려한 메시지 유입률이다.",
+      "약 4,600개/초이며 peak traffic은 이보다 높을 수 있다."
+    ]
+  },
+  {
+    "d": "하",
+    "q": "키 하나를 통해 값 하나를 빠르게 조회하며 캐싱과 세션 저장에 사용되는 NoSQL 모델의 영어 명칭을 하이픈을 포함한 두 단어로 쓰시오.",
+    "a": "Key-Value",
+    "e": "Key-Value 모델은 key → value 구조이며, 강의자료는 Fast lookup by key와 Caching, sessions를 제시한다.",
+    "p": 37,
+    "t": "NoSQL Databases"
+  },
+  {
+    "d": "하",
+    "q": "고가의 특수 서버 대신 일반적인 저비용 서버 및 저장 장치로 구성하는 하드웨어를 강의자료에서는 어떤 두 단어의 영어 용어로 부르는가?",
+    "a": "Commodity Hardware",
+    "e": "Commodity Hardware는 일반적인 저비용 서버와 저장 구성 요소를 뜻하며, 클러스터 비용 효율의 기반이다.",
+    "p": 41,
+    "t": "Scaling Out: Horizontal Scalability"
+  },
+  {
+    "d": "중",
+    "q": "강의자료의 NoSQL 모델 중 wide rows를 사용하며, 대규모 희소 테이블과 높은 쓰기 처리량을 특징으로 하는 모델의 영어 명칭을 하이픈을 포함한 두 단어로 쓰시오.",
+    "a": "Column-Family",
+    "e": "Column-Family 모델은 wide rows 형태이며 Large sparse tables와 High write throughput이 특징이다. 강의자료는 Cassandra/HBase-style을 예로 든다.",
+    "p": 37,
+    "t": "NoSQL Databases"
+  },
+  {
+    "d": "중",
+    "q": "RDBMS에서 테이블 사이의 관계를 표현하기 위해 다른 테이블의 키를 참조하는 키의 영어 명칭을 두 단어로 쓰시오.",
+    "a": "Foreign Key",
+    "e": "RDBMS는 Primary Key와 Foreign Key를 통해 테이블 간 관계를 구성한다. 다른 테이블의 키를 참조하는 것은 Foreign Key이다.",
+    "p": 36,
+    "t": "RDBMS: SQL Databases"
+  },
+  {
+    "d": "중",
+    "q": "RDBMS의 Schema first 원칙에서, 데이터를 삽입하기 전에 테이블·열·자료형·제약조건을 정의한 구조를 가리키는 영어 용어 한 단어를 쓰시오.",
+    "a": "Schema",
+    "e": "강의자료의 Schema first는 데이터를 삽입하기 전에 테이블, 열, 자료형, 제약조건을 정의한다는 뜻이다. 이 사전 정의 구조를 Schema라고 한다.",
+    "p": 36,
+    "t": "RDBMS: SQL Databases"
+  }
+];
+const $=id=>document.getElementById(id); const norm=x=>String(x??'').trim().toLowerCase(); const answered=x=>x!==null&&String(x).trim()!==''; const isCorrect=(q,x)=>q.o?x===q.a:norm(x)===norm(q.a);
+let active=Q.map((_,i)=>i), answers=Array(10).fill(null), pos=0, review=false, submitted=false;
+let startedAt=0, elapsed=0, timerId=null, firstExamTime=null;
+function formatTime(ms){const seconds=Math.floor(Math.max(0,ms)/1000);return [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0')).join(':')}
+function tick(){elapsed=performance.now()-startedAt;$('timer').textContent=formatTime(elapsed)}
+function startTimer(){if(timerId!==null)clearInterval(timerId);startedAt=performance.now();elapsed=0;$('timer').textContent=formatTime(0);timerId=setInterval(tick,250)}
+function stopTimer(){tick();if(timerId!==null)clearInterval(timerId);timerId=null;return elapsed}
+function update(){const count=active.filter(i=>answered(answers[i])).length; $('progress').textContent=`${count} / ${active.length} 문항 응답`; const pct=100*count/active.length; $('fill').style.width=pct+'%'; $('bar').setAttribute('aria-valuenow',pct); $('nav').querySelectorAll('button').forEach((b,j)=>{b.className=(answered(answers[active[j]])?'answered ':'')+(j===pos?'current':'');});}
+function render(){const i=active[pos],q=Q[i]; $('mode').textContent=review?'오답 복습':'실전 퀴즈'; $('meta').textContent=`문항 ${i+1} · ${pos+1}/${active.length} · 난이도 ${q.d} · ${q.o?'객관식':'주관식'}`; $('question').textContent=q.q; $('answers').replaceChildren(); $('nav').replaceChildren(); active.forEach((idx,j)=>{const b=document.createElement('button');b.textContent=idx+1;b.onclick=()=>{pos=j;render()};$('nav').append(b)}); if(q.o){q.o.forEach((s,j)=>{const l=document.createElement('label');l.className='choice';const r=document.createElement('input');r.type='radio';r.name='choice';r.checked=answers[i]===j;r.onchange=()=>{answers[i]=j;update()};l.append(r,document.createTextNode(`${j+1}. ${s}`));$('answers').append(l)})}else{const input=document.createElement('input');input.type='text';input.autocomplete='off';input.spellcheck=false;input.placeholder='영어 전문용어 입력';input.setAttribute('aria-label','영어 전문용어 답안');input.value=answers[i]??'';input.oninput=()=>{answers[i]=input.value;update()};$('answers').append(input)} $('prev').disabled=pos===0;$('next').disabled=pos===active.length-1;update();}
+function el(tag,txt,cls){const n=document.createElement(tag);n.textContent=txt;if(cls)n.className=cls;return n}
+function submit(){if(submitted)return;const missing=active.filter(i=>!answered(answers[i])).length;if(missing&&!confirm(`${missing}문항이 미응답입니다. 오답으로 처리하고 제출할까요?`))return;submitted=true;const duration=stopTimer();if(!review)firstExamTime=duration;const wrong=active.filter(i=>!isCorrect(Q[i],answers[i]));const right=active.length-wrong.length;const result=$('results');result.replaceChildren();$('quiz').hidden=true;result.hidden=false;const summary=el('section','');summary.append(el('p',review?'오답 복습 결과':'시험 결과','tag'),el('div',`${right*10} / ${active.length*10}점`,'score'),el('p',`${right}문항 정답 · ${wrong.length}문항 오답`));summary.append(el('p',`${review?'복습':'시험'} 소요 시간: ${formatTime(duration)}`,'timer'));if(review&&firstExamTime!==null)summary.append(el('p',`최초 시험 소요 시간: ${formatTime(firstExamTime)}`,'muted'));const retry=el('button','틀린 문제만 다시 풀기','primary');retry.disabled=!wrong.length;retry.onclick=()=>{active=wrong.slice();answers=Array(10).fill(null);pos=0;review=true;submitted=false;result.hidden=true;result.replaceChildren();$('quiz').hidden=false;render();startTimer();window.scrollTo(0,0)};summary.append(retry);result.append(summary);active.forEach(i=>{const q=Q[i],ok=isCorrect(q,answers[i]);const s=el('section','',ok?'correct':'wrong');const user=answered(answers[i])?(q.o?`${answers[i]+1}. ${q.o[answers[i]]}`:answers[i]):'미응답';s.append(el('strong',`${i+1}번 · ${ok?'정답 (+10점)':'오답 (+0점)'} · 난이도 ${q.d}`),el('h2',q.q),el('p',`내 답안: ${user}`),el('p',`정답: ${q.o?`${q.a+1}. ${q.o[q.a]}`:q.a}`),el('p',`해설: ${q.e}`),el('p',`출제 근거: 원본 PDF ${q.p}페이지 · ${q.t}`,'muted source'));result.append(s)});window.scrollTo(0,0)}
+$('prev').onclick=()=>{if(pos>0){pos--;render()}};$('next').onclick=()=>{if(pos<active.length-1){pos++;render()}};$('submit').onclick=submit;$('reset').onclick=()=>{if(!confirm('모든 답안과 점수를 초기화할까요?'))return;active=Q.map((_,i)=>i);answers=Array(10).fill(null);pos=0;review=false;submitted=false;$('results').replaceChildren();$('results').hidden=true;$('quiz').hidden=false;firstExamTime=null;render();startTimer();window.scrollTo(0,0)};render();startTimer();
+</script></body></html>

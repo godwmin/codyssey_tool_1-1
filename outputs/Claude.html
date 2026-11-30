@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Data Ch.2 시험 대비 퀴즈</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#14263f;--sub:#5b6b82;--line:#d6dfec;--pri:#1f4e9c;--pri-d:#173a75;--ok:#12805c;--okbg:#e6f5ee;--ng:#c0392b;--ngbg:#fdeceb;--sel:#e8effb}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 48px}
+header{background:var(--pri-d);color:#fff;border-radius:10px;padding:16px 18px;margin-bottom:14px}
+header h1{font-size:1.2rem;margin:0 0 2px}
+header p{margin:0;font-size:.85rem;opacity:.85}
+.prog{margin-top:12px;font-size:.85rem;display:flex;justify-content:space-between}
+.bar{height:8px;background:rgba(255,255,255,.25);border-radius:4px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:#8fc1ff;width:0;transition:width .25s}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.dots button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;cursor:pointer}
+.dots button.a{background:var(--sel);border-color:var(--pri)}
+.dots button.c{background:var(--pri);color:#fff;border-color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 18px}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:.85rem}
+.tag{padding:2px 10px;border-radius:12px;background:var(--sel);color:var(--pri-d);font-weight:600}
+.tag.lv{background:#fff3df;color:#8a5200}
+.q{font-size:1.05rem;font-weight:600;margin:0 0 14px;word-break:keep-all}
+.opt{display:flex;gap:10px;width:100%;text-align:left;padding:11px 12px;margin-bottom:8px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--pri)}
+.opt.on{border-color:var(--pri);background:var(--sel)}
+.opt b{flex:none;color:var(--pri)}
+input[type=text]{width:100%;padding:12px;font:inherit;border:1.5px solid var(--line);border-radius:8px;color:var(--ink);background:#fff}
+input[type=text]:focus,button:focus-visible{outline:3px solid #9bbcf0;outline-offset:1px}
+.hint{font-size:.82rem;color:var(--sub);margin-top:6px}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap}
+.btn{padding:10px 18px;border-radius:8px;border:1.5px solid var(--pri);background:#fff;color:var(--pri);font:inherit;font-weight:600;cursor:pointer}
+.btn.p{background:var(--pri);color:#fff}
+.btn.g{border-color:var(--line);color:var(--sub)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.score{text-align:center;padding:22px 16px}
+.score .n{font-size:2.8rem;font-weight:800;color:var(--pri-d);line-height:1.2}
+.score p{margin:4px 0;color:var(--sub)}
+.acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.rv{margin-top:14px;border:1px solid var(--line);border-left-width:6px;border-radius:10px;background:#fff;padding:14px 16px}
+.rv.ok{border-left-color:var(--ok)}
+.rv.ng{border-left-color:var(--ng)}
+.st{font-weight:700}
+.ok .st{color:var(--ok)}
+.ng .st{color:var(--ng)}
+.rv p{margin:6px 0}
+.box{border-radius:6px;padding:8px 10px;margin:6px 0;font-size:.95rem}
+.box.y{background:var(--okbg)}
+.box.m{background:var(--ngbg)}
+.src{font-size:.85rem;color:var(--sub);border-top:1px dashed var(--line);padding-top:6px;margin-top:8px}
+@media(max-width:480px){.card{padding:16px 14px}.btn{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Big Data · Chapter 2 시험 대비 퀴즈</h1>
+    <p>Big Data Storage Concepts — 10문항 · 100점 만점</p>
+    <div class="prog"><span id="pt"></span><span id="pp"></span></div>
+    <div class="bar"><i id="pb"></i></div>
+  </header>
+  <main id="app"></main>
+</div>
+<script>
+const L=['①','②','③','④','⑤'];
+const Q=[
+{t:'S',d:'하',
+ q:'클러스터(Cluster)를 구성하는 개별 서버를 영어로 무엇이라고 부릅니까? (영어 단어 입력)',
+ a:['node','nodes'],show:'node (nodes)',
+ exp:'강의자료는 클러스터를 "여러 독립적인 머신이 하나의 통합된 컴퓨팅 자원처럼 동작하는 것"으로 설명하며, 클러스터 안의 서버를 nodes라고 부른다고 정리합니다.',
+ src:'p.17 · Cluster Computing'},
+{t:'M',d:'하',
+ q:'Scaling Out (Horizontal Scalability)에 대한 설명으로 옳은 것은?',
+ o:['하나의 서버에 CPU, RAM, 디스크를 추가하여 용량을 늘린다.','더 많은 서버를 추가하여 용량을 늘리며, 빅데이터 시스템이 일반적으로 선호하는 방식이다.','확장 한계가 한 대의 서버가 가진 최대 용량에 의해 결정된다.','고가의 고성능 장비만으로 구성해야 한다.','서버를 추가하면 복제(replication)를 사용할 수 없어 장애에 취약해진다.'],
+ a:1,
+ exp:'Scaling Out은 서버를 더 추가하는 방식으로 big data systems usually prefer this path로 제시됩니다. ①과 ③은 Scaling Up(Vertical)의 설명이고, ④는 commodity hardware를 활용한다는 내용과 반대이며, ⑤는 "Failures can be tolerated with replication"과 반대입니다.',
+ src:'p.38 · Scaling Up and Scaling Out Storage / p.41 · Scaling Out: Horizontal Scalability / p.42 · Scaling Up vs. Scaling Out'},
+{t:'M',d:'중',
+ q:'High-Availability Cluster와 Load-Balancing Cluster에 대한 설명으로 옳은 것은?',
+ o:['High-Availability Cluster의 목표는 workload 분산을 통한 성능 향상이다.','High-Availability Cluster는 redundancy를 활용해 한 서버가 장애가 나면 다른 서버가 이어받아 서비스 가용성을 극대화하고, Load-Balancing Cluster는 workload를 여러 서버에 분산해 성능을 높인다.','두 클러스터 모두 목표는 서비스 가용성의 극대화로 동일하다.','Load-Balancing Cluster는 round robin, weighted, random, affinity 방식을 사용할 수 없다.','High-Availability Cluster에서는 한 서버가 실패하면 서비스가 반드시 중단된다.'],
+ a:1,
+ exp:'HA Cluster의 목표는 maximize service availability(핵심: redundancy + 대체 서버 전환)이고, Load-Balancing Cluster의 목표는 spread workload to improve performance이며 round robin, weighted, random, affinity 방식이 예로 제시됩니다.',
+ src:'p.21 · Types of Clusters (High-Availability) / p.23 · Types of Clusters (Load-Balancing)'},
+{t:'S',d:'중',
+ q:'활성(active) 노드가 비정상 종료되거나 장애가 발생했을 때, 서비스를 이어가기 위해 redundant node로 전환하는 동작을 영어로 무엇이라고 합니까? (영어 단어 입력)',
+ a:['failover'],show:'failover',
+ exp:'슬라이드는 "Failover = switching to a redundant node when the active node terminates abnormally or fails"로 정의합니다. 장애 감지(Detect failure) 후 작업을 전환(Switch workload)하여 서비스 중단을 최소화합니다.',
+ src:'p.19 · Failover: What Happens When a Node Fails?'},
+{t:'M',d:'중',
+ q:'Replication의 Master-Slave 모델과 Peer-to-peer 모델에 대한 설명으로 옳은 것은?',
+ o:['Master-Slave 모델에서 Client의 Write는 Slave로, Read는 Master로 향한다.','Master-Slave 모델에서 Client의 Write는 Master로, Read는 Slave들로 향하며 Master와 Slave 사이에 Data Replication이 이루어진다.','Peer-to-peer 모델에는 모든 노드를 통제하는 단일 Master 노드가 존재한다.','Peer-to-peer 모델에서는 노드 사이에 Replication이 이루어지지 않는다.','Master-Slave 모델에서는 Replication 없이 Master만 데이터를 보관한다.'],
+ a:1,
+ exp:'Figure 2.9는 Write가 Master로, Read가 각 Slave로 향하고 Data Replication이 이루어지는 구조를 보여 줍니다. Figure 2.10의 Peer-to-peer 모델은 Master 없이 노드들이 서로 Replication을 수행합니다.',
+ src:'p.30 · (Data) Distribution Models — Replication: Master-Slave vs. Peer-to-peer Model'},
+{t:'S',d:'중',
+ q:'1 GB 데이터를 256 MB씩 4개의 조각으로 나누어 여러 노드에 분산 저장하는 것처럼, 데이터를 분할하여 분산하는 데이터 분산 모델을 영어로 무엇이라고 합니까? (영어 단어 입력)',
+ a:['sharding'],show:'sharding',
+ exp:'Figure 2.6은 1 GB 데이터를 Shard 1~4(각 256 MB)로 나누는 Sharding 예시입니다. 같은 슬라이드 묶음에서 Sharding은 "Where does the data go?"에, Replication은 "What if a node fails?"에 대응합니다.',
+ src:'p.28 · (Data) Distribution Models — Sharding / p.32 · Sharding + Replication at Discord Scale'},
+{t:'S',d:'중',
+ q:'RDBMS가 은행, 주문, 재고 관리 같은 애플리케이션에서 신뢰성을 보장하기 위해 제공하는 트랜잭션 특성을 나타내는 4글자 약어는 무엇입니까? (영어 입력)',
+ a:['acid'],show:'ACID',
+ exp:'RDBMS의 핵심 개념 4가지는 Schema first, SQL, ACID transactions, Relationships입니다. 이 중 ACID transactions가 banking, orders, inventory 같은 애플리케이션의 reliability를 담당합니다.',
+ src:'p.36 · RDBMS: SQL Databases'},
+{t:'M',d:'상',
+ q:'High Availability 슬라이드의 가용성(availability) 수준과 연간 downtime의 연결 중 옳은 것은?',
+ o:['99% — 8.76 hours','99.9% — 3.65 days','99.99% — 5.26 min','99.999% (Five Nines) — 5.26 min','99.999% (Five Nines) — 52.6 min'],
+ a:3,
+ exp:'슬라이드의 표는 99% = 3.65 days, 99.9% = 8.76 hours, 99.99% = 52.6 min, 99.999% = 5.26 min입니다. 따라서 Five Nines는 연간 약 5.26분의 downtime에 해당합니다.',
+ src:'p.22 · High Availability: How Much Downtime Is "Five Nines"?'},
+{t:'M',d:'상',
+ q:'NoSQL 유형과 특징·예시의 연결로 옳은 것은?',
+ o:['Key-Value — 큰 희소 테이블(sparse table), 높은 쓰기 처리량 — Cassandra/HBase 스타일','Document — key 기반 빠른 조회, 캐싱·세션 — Redis 스타일','Column-Family — 유연한 레코드, 중첩 속성(nested attributes) — MongoDB 스타일','Graph — 관계(relationships) 중심, traversal queries — social/network data','Column-Family — 관계 중심, traversal queries — Neo4j'],
+ a:3,
+ exp:'Graph는 nodes + edges 구조로 relationships first, traversal queries가 특징이며 social/network data가 예시입니다. Key-Value는 빠른 key 조회·캐싱·세션(Redis), Document는 유연한 레코드·중첩 속성(MongoDB), Column-Family는 큰 희소 테이블·높은 쓰기 처리량(Cassandra/HBase)입니다.',
+ src:'p.37 · NoSQL Databases'},
+{t:'S',d:'상',
+ q:'Hadoop의 HDFS는 파일을 블록(block)으로 나누어 DataNodes에 분산·복제하여 저장합니다. 이때 블록 자체가 아니라 metadata를 관리하는 구성 요소의 영어 명칭은 무엇입니까? (영어 입력)',
+ a:['namenode','name node'],show:'NameNode',
+ exp:'Hadoop 슬라이드의 HDFS 구조에서 NameNode가 metadata를 담당하고, data blocks는 DataNodes에 분산 및 복제됩니다.',
+ src:'p.15 · Hadoop'}
+];
+
+let list=Q.map((_,i)=>i),ans={},done=false,cur=0,mode='main',first=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const has=i=>ans[i]!==undefined&&(typeof ans[i]==='number'||String(ans[i]).trim()!=='');
+const ok=i=>{const q=Q[i];if(!has(i))return false;return q.t==='M'?ans[i]===q.a:q.a.includes(String(ans[i]).trim().toLowerCase())};
+const shown=i=>{const q=Q[i];return has(i)?(q.t==='M'?L[ans[i]]+' '+q.o[ans[i]]:String(ans[i]).trim()):'(미응답)'};
+const corr=i=>{const q=Q[i];return q.t==='M'?L[q.a]+' '+q.o[q.a]:q.show};
+
+function head(){
+  const n=list.filter(has).length;
+  $('pt').textContent=(mode==='review'?'오답 복습 · ':'')+'답변 '+n+' / '+list.length+'문항';
+  $('pp').textContent=Math.round(n/list.length*100)+'%';
+  $('pb').style.width=(n/list.length*100)+'%';
+}
+function render(){head();done?result():quiz()}
+
+function quiz(){
+  const i=list[cur],q=Q[i];
+  let body='';
+  if(q.t==='M')body=q.o.map((o,k)=>`<button class="opt${ans[i]===k?' on':''}" onclick="pick(${k})"><b>${L[k]}</b><span>${esc(o)}</span></button>`).join('');
+  else body=`<input type="text" id="tx" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="영어 용어를 입력하세요" value="${esc(ans[i]||'')}" oninput="typed(this.value)"><div class="hint">대소문자와 앞뒤 공백은 구분하지 않습니다.</div>`;
+  const dots=list.map((j,k)=>`<button class="${k===cur?'c':has(j)?'a':''}" onclick="go(${k})" aria-label="${k+1}번 문항">${k+1}</button>`).join('');
+  $('app').innerHTML=`<div class="dots">${dots}</div>
+  <div class="card"><div class="meta"><span class="tag">문항 ${cur+1} / ${list.length}</span><span class="tag lv">난이도 ${q.d}</span><span class="tag">${q.t==='M'?'객관식 (5지선다)':'주관식 (영어 용어)'}</span></div>
+  <p class="q">${esc(q.q)}</p>${body}
+  <div class="nav"><button class="btn" onclick="go(cur-1)" ${cur===0?'disabled':''}>이전 문제</button>
+  ${cur<list.length-1?'<button class="btn p" onclick="go(cur+1)">다음 문제</button>':'<button class="btn p" onclick="submit()">제출하기</button>'}</div></div>
+  <div class="acts"><button class="btn" onclick="submit()">제출하고 채점</button><button class="btn g" onclick="resetAll()">전체 초기화</button></div>`;
+}
+function pick(k){ans[list[cur]]=k;render()}
+function typed(v){ans[list[cur]]=v;head();const d=document.querySelectorAll('.dots button')[cur];if(d)d.className=has(list[cur])?'c':'c'}
+function go(k){if(k<0||k>=list.length)return;cur=k;render();window.scrollTo({top:0,behavior:'smooth'})}
+function submit(){
+  const left=list.filter(i=>!has(i)).length;
+  if(left&&!confirm('아직 답하지 않은 문항이 '+left+'개 있습니다. 그대로 제출할까요?'))return;
+  done=true;
+  if(mode==='main')first=list.filter(ok).length*10;
+  render();window.scrollTo({top:0})
+}
+function result(){
+  const c=list.filter(ok).length,wrong=list.filter(i=>!ok(i));
+  const sc=mode==='main'?`<div class="n">${c*10} / 100점</div><p>${list.length}문항 중 ${c}문항 정답 (문항당 10점)</p>`
+   :`<div class="n">${c} / ${list.length} 정답</div><p>오답 복습 결과 · 최초 채점 점수: ${first} / 100점</p>`;
+  const items=list.map(i=>{const q=Q[i],r=ok(i);return `<div class="rv ${r?'ok':'ng'}">
+   <div class="meta"><span class="tag">문항 ${i+1}</span><span class="tag lv">난이도 ${q.d}</span><span class="st">${r?'정답':'오답'}${r?' (+10점)':''}</span></div>
+   <p><b>${esc(q.q)}</b></p>
+   <div class="box ${r?'y':'m'}">내 답안: ${esc(shown(i))}</div>
+   ${r?'':`<div class="box y">정답: ${esc(corr(i))}</div>`}
+   <p><b>해설</b> ${esc(q.exp)}</p>
+   <div class="src">출제 근거: ${esc(q.src)}</div></div>`}).join('');
+  $('app').innerHTML=`<div class="card score">${sc}
+   <div class="acts"><button class="btn p" onclick="retry()" ${wrong.length?'':'disabled'}>틀린 문제만 다시 풀기 (${wrong.length})</button>
+   <button class="btn g" onclick="resetAll()">전체 초기화</button></div></div>${items}`;
+}
+function retry(){
+  const w=list.filter(i=>!ok(i));if(!w.length)return;
+  w.forEach(i=>delete ans[i]);list=w;cur=0;done=false;mode='review';render();window.scrollTo({top:0})
+}
+function resetAll(){
+  if(!confirm('모든 답안과 점수를 초기화할까요?'))return;
+  list=Q.map((_,i)=>i);ans={};done=false;cur=0;mode='main';first=null;render();window.scrollTo({top:0})
+}
+render();
+</script>
+</body>
+</html>

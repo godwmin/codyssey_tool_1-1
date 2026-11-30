@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSI 4121 Big Data - Chapter 2 시험 대비 퀴즈</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --primary-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 20px 16px 60px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .title-area h1 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .title-area p {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .mode-badge {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .mode-badge.review {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    /* Progress Bar & Navigator */
+    .status-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-sub);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .q-nav-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .q-nav-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .q-nav-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .q-nav-btn.answered {
+      background: var(--primary-light);
+      border-color: #93c5fd;
+      color: var(--primary);
+    }
+
+    .q-nav-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .q-nav-btn.correct-nav {
+      background: var(--success-bg);
+      border-color: #86efac;
+      color: var(--success);
+    }
+
+    .q-nav-btn.wrong-nav {
+      background: var(--danger-bg);
+      border-color: #fca5a5;
+      color: var(--danger);
+    }
+
+    .q-nav-btn.active.correct-nav {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .q-nav-btn.active.wrong-nav {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* Question Card */
+    .quiz-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .q-number {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .badges {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .badge-type {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .diff-easy {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .diff-medium {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .diff-hard {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .q-text {
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+      word-break: keep-all;
+    }
+
+    /* MCQ Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #fff;
+    }
+
+    .option-item:hover:not(.disabled) {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option-item.correct-opt {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .option-item.wrong-opt {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .option-item.disabled {
+      cursor: default;
+    }
+
+    .opt-num {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .option-item.selected .opt-num {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .option-item.correct-opt .opt-num {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-item.wrong-opt .opt-num {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .opt-label {
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    /* Short Answer Input */
+    .short-answer-box {
+      margin-top: 8px;
+    }
+
+    .short-answer-box label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .short-input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .short-input:focus {
+      border-color: var(--primary);
+    }
+
+    .short-input:disabled {
+      background: #f8fafc;
+      color: var(--text-main);
+    }
+
+    /* Feedback Box (Post-submission only) */
+    .feedback-box {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-radius: 10px;
+      border-left: 5px solid var(--primary);
+      background: #f8fafc;
+      display: none;
+    }
+
+    .feedback-box.visible {
+      display: block;
+    }
+
+    .feedback-box.correct {
+      background: var(--success-bg);
+      border-left-color: var(--success);
+    }
+
+    .feedback-box.wrong {
+      background: var(--danger-bg);
+      border-left-color: var(--danger);
+    }
+
+    .fb-status {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .feedback-box.correct .fb-status {
+      color: var(--success);
+    }
+
+    .feedback-box.wrong .fb-status {
+      color: var(--danger);
+    }
+
+    .fb-row {
+      font-size: 0.94rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .fb-ref {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-btns, .action-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button.btn {
+      padding: 11px 18px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    button.btn:hover:not(:disabled) {
+      background: #f1f5f9;
+    }
+
+    button.btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    button.btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    button.btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    button.btn-warn {
+      background: var(--warn);
+      border-color: var(--warn);
+      color: #fff;
+    }
+
+    button.btn-warn:hover:not(:disabled) {
+      background: #92400e;
+    }
+
+    button.btn-danger-outline {
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    button.btn-danger-outline:hover {
+      background: var(--danger-bg);
+    }
+
+    /* Result Summary Card */
+    .result-banner {
+      background: var(--card-bg);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .result-banner.visible {
+      display: block;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .score-display {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .score-detail {
+      font-size: 0.95rem;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .quiz-card {
+        padding: 20px 16px;
+      }
+      .q-text {
+        font-size: 1.03rem;
+      }
+      .controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-btns, .action-btns {
+        justify-content: space-between;
+      }
+      button.btn {
+        flex: 1;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-area">
+        <h1>CSI 4121 Big Data — Chapter 2 시험 대비 퀴즈</h1>
+        <p>Big Data Storage Concepts (총 10문항 · 문항당 10점 · 100점 만점)</p>
+      </div>
+      <div id="modeBadge" class="mode-badge">전체 모의고사 모드</div>
+    </header>
+
+    <!-- 채점 후 결과 요약 영역 -->
+    <section id="resultBanner" class="result-banner">
+      <div class="result-header">
+        <div>
+          <div id="scoreText" class="score-display">총점: 0점 / 100점</div>
+          <div id="scoreSubText" class="score-detail">정답 0문항 · 오답 0문항</div>
+        </div>
+        <div class="action-btns">
+          <button id="reviewWrongBtn" class="btn btn-warn" onclick="startWrongReview()">틀린 문제만 다시 풀기</button>
+          <button class="btn btn-danger-outline" onclick="resetQuiz()">전체 초기화</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 진행률 및 문항 번호 네비게이터 -->
+    <section class="status-panel">
+      <div class="progress-top">
+        <span id="progressLabel">답변 진행률: 0 / 10 문항 (0%)</span>
+        <span id="currentPosLabel">문항 1 / 10</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div id="progressBarFill" class="progress-bar-fill"></div>
+      </div>
+      <div id="qNavGrid" class="q-nav-grid"></div>
+    </section>
+
+    <!-- 문제 카드 -->
+    <main class="quiz-card">
+      <div class="q-meta">
+        <span id="qNumberLabel" class="q-number">문제 1</span>
+        <div class="badges">
+          <span id="qTypeBadge" class="badge badge-type">5지선다 객관식</span>
+          <span id="qDiffBadge" class="badge diff-easy">난이도: 하</span>
+        </div>
+      </div>
+
+      <div id="qText" class="q-text"></div>
+
+      <!-- 객관식 보기 영역 -->
+      <div id="mcqContainer" class="options-list"></div>
+
+      <!-- 주관식 입력 영역 -->
+      <div id="shortContainer" class="short-answer-box" style="display: none;">
+        <label for="shortInput">영어 전문용어를 입력하세요 (대소문자 및 앞뒤 공백 무관):</label>
+        <input type="text" id="shortInput" class="short-input" placeholder="예: Hadoop Distributed File System" autocomplete="off" />
+      </div>
+
+      <!-- 채점 후 피드백 (제출 전에는 절대 노출되지 않음) -->
+      <div id="feedbackBox" class="feedback-box">
+        <div id="fbStatus" class="fb-status"></div>
+        <div id="fbAnswer" class="fb-row"></div>
+        <div id="fbExplanation" class="fb-row"></div>
+        <div id="fbReference" class="fb-ref"></div>
+      </div>
+    </main>
+
+    <!-- 하단 컨트롤 버튼 -->
+    <div class="controls">
+      <div class="nav-btns">
+        <button id="prevBtn" class="btn" onclick="prevQuestion()">← 이전 문제</button>
+        <button id="nextBtn" class="btn" onclick="nextQuestion()">다음 문제 →</button>
+      </div>
+      <div class="action-btns">
+        <button class="btn btn-danger-outline" onclick="resetQuiz()">초기화</button>
+        <button id="submitBtn" class="btn btn-primary" onclick="submitQuiz()">제출 및 자동 채점</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 출제 문항 데이터 (강의자료 Chapter 2 updated.pdf 기반, 강의자료 외 내용 생성 금지)
+    const QUESTIONS = [
+      {
+        id: 1,
+        type: "mcq",
+        difficulty: "하",
+        question: "Big Data 저장 아키텍처의 핵심 설계 원칙으로, 단일 고성능 서버 대신 다수의 범용 하드웨어(commodity hardware)에 데이터를 분산 저장·처리하는 방식의 주요 장점에 해당하지 않는 것은 무엇인가?",
+        options: [
+          "데이터 증가에 따라 노드를 추가하여 저장 용량(Capacity)을 확장할 수 있다.",
+          "데이터 복제(Replication)를 통해 개별 노드 장애 시에도 복구 가능한 내결함성(Fault tolerance)을 제공한다.",
+          "초고가 하이엔드 단일 서버만을 사용하는 방식에 비해 비용 효율성(Cost efficiency)이 높다.",
+          "단일 중앙 데이터베이스(Central DB)에 모든 데이터를 집중시켜 네트워크 통신을 완전히 제거한다.",
+          "데이터가 저장된 위치와 가까운 곳에서 분할·복제 및 처리가 이루어진다."
+        ],
+        answer: 3,
+        explanation: "빅데이터 분산 스토리지(Distributed scale-out storage)는 단일 중앙 DB(Central DB)가 아니라 여러 범용 머신(commodity machines)에 데이터를 분할(partitioned)·복제(replicated)하여 저장하고, 저장 위치와 가까운 곳에서 처리함으로써 용량 확장성, 내결함성, 비용 효율성을 확보합니다.",
+        reference: "PDF 14페이지 — 슬라이드 제목: Big Data Storage Concepts"
+      },
+      {
+        id: 2,
+        type: "short",
+        difficulty: "하",
+        question: "클러스터(Cluster) 환경에서 현재 작업을 수행 중인 활성 노드(Active Node)에 장애가 발생하거나 비정상 종료되었을 때, 서비스 중단을 최소화하기 위해 예비(Redundant/Standby) 노드로 작업 부하(workload)를 전환하는 메커니즘을 가리키는 영어 전문용어는 무엇인가?",
+        answer: "Failover",
+        acceptableAnswers: ["Failover"],
+        explanation: "Failover는 활성 노드(Active Node)가 실패하거나 비정상 종료될 때 중복 구성된 예비 노드(Standby/Redundant Node)로 작업을 전환하여 서비스 연속성을 유지하는 기법입니다.",
+        reference: "PDF 19페이지 — 슬라이드 제목: Failover: What Happens When a Node Fails?"
+      },
+      {
+        id: 3,
+        type: "mcq",
+        difficulty: "중",
+        question: "고가용성(High Availability) 환경에서 흔히 목표로 삼는 'Five Nines(99.999% availability)'가 의미하는 연간 허용 다운타임(downtime / year)으로 올바른 것은 무엇인가?",
+        options: [
+          "3.65 days",
+          "8.76 hours",
+          "52.6 min",
+          "5.26 min",
+          "15.0 min"
+        ],
+        answer: 3,
+        explanation: "가용성 수준별 연간 다운타임은 99%일 때 3.65일, 99.9%일 때 8.76시간, 99.99%일 때 52.6분이며, 'Five Nines'인 99.999% 가용성은 연간 5.26분의 다운타임을 의미합니다.",
+        reference: "PDF 22페이지 — 슬라이드 제목: High Availability: How Much Downtime Is "Five Nines"?"
+      },
+      {
+        id: 4,
+        type: "mcq",
+        difficulty: "중",
+        question: "클러스터의 제어 및 구성 모델 중 Symmetric Cluster와 Asymmetric Cluster에 대한 설명으로 가장 옳은 것은 무엇인가?",
+        options: [
+          "Symmetric Cluster에서는 하나의 Head Node가 사용자와 Worker 노드 사이의 게이트웨이 역할을 전담한다.",
+          "Asymmetric Cluster는 모든 노드가 동일한 역할을 수행하는 피어(Peers with similar roles) 구조로 구성된다.",
+          "Symmetric Cluster에서는 각 노드가 독립적으로 애플리케이션을 실행할 수 있으며 동등한 역할(Peers)을 가진다.",
+          "Asymmetric Cluster는 중앙 집중식 조정(Centralized coordination) 없이 노드 간 완전 자율 합의로 동작한다.",
+          "Symmetric Cluster는 반드시 Active 노드와 Backup 노드 단 두 대로만 구성되어야 한다."
+        ],
+        answer: 2,
+        explanation: "Symmetric Cluster는 각 노드가 독립적으로 애플리케이션을 실행할 수 있는 동등한 피어(Peers with similar roles) 구조이며, Asymmetric Cluster는 Head Node가 사용자와 Worker 노드 사이의 게이트웨이로서 중앙 집중식 조정(Centralized coordination)을 수행하는 구조입니다.",
+        reference: "PDF 26페이지 — 슬라이드 제목: Cluster Structure"
+      },
+      {
+        id: 5,
+        type: "short",
+        difficulty: "중",
+        question: "대규모 데이터셋(예: 1GB 데이터)을 여러 개의 작은 분할 단위(예: 256MB 크기의 Shard 1~4 또는 Employee_Id 범위별 분할)로 나누어 여러 노드에 분산 저장함으로써 '데이터가 어디로 가는가(Where does the data go?)'를 해결하는 데이터 분산 모델의 영어 전문용어는 무엇인가?",
+        answer: "Sharding",
+        acceptableAnswers: ["Sharding"],
+        explanation: "Sharding은 전체 데이터를 여러 파티션(Shard)으로 분할하여 서로 다른 노드에 분산 배치하는 데이터 분산 모델입니다.",
+        reference: "PDF 27, 28, 32페이지 — 슬라이드 제목: (Data) Distribution Models / Sharding + Replication at Discord Scale"
+      },
+      {
+        id: 6,
+        type: "short",
+        difficulty: "중",
+        question: "동일한 데이터 사본(Replica)을 클러스터 내 여러 노드에 분산 저장하여 단일 장애점(Single Point of Failure)을 없애고 신뢰성을 높이는 분산 파일 시스템의 핵심 개념이자, '노드가 실패하면 어떻게 되는가(What if a node fails?)'에 답하는 데이터 분산 기법의 영어 전문용어는 무엇인가?",
+        answer: "Replication",
+        acceptableAnswers: ["Replication", "Data Replication"],
+        explanation: "Replication(또는 Data Replication)은 데이터의 복사본(Replica)을 여러 클러스터 노드에 복제하여 저장함으로써 단일 장애점(Single Point of Failure)을 제거하고 장애 시에도 서비스를 지속할 수 있게 하는 핵심 기법입니다.",
+        reference: "PDF 29, 32, 33페이지 — 슬라이드 제목: (Data) Distribution Models / Distributed File System"
+      },
+      {
+        id: 7,
+        type: "mcq",
+        difficulty: "중",
+        question: "NoSQL 데이터베이스의 4가지 주요 데이터 모델과 강의자료에 제시된 대표 시스템 예시의 연결이 올바르지 않은 것은 무엇인가?",
+        options: [
+          "Key-Value 데이터베이스 — Redis, Riak",
+          "Document 데이터베이스 — MongoDB, CouchDB",
+          "Column-Family(Column) 데이터베이스 — Cassandra, DynamoDB",
+          "Graph 데이터베이스 — Neo4j, OrientDB",
+          "Relational(RDBMS) 데이터베이스 — ArangoDB, FlockDB"
+        ],
+        answer: 4,
+        explanation: "ArangoDB와 FlockDB는 강의자료 Table 2.2에 제시된 NoSQL 중 Graph databases에 속하며, RDBMS(SQL Databases)가 아닙니다.",
+        reference: "PDF 35, 37페이지 — 슬라이드 제목: Relational and Non-relational Databases / NoSQL Databases"
+      },
+      {
+        id: 8,
+        type: "short",
+        difficulty: "상",
+        question: "기존 단일 서버에 CPU, RAM, 디스크, 더 빠른 I/O 등의 하드웨어 자원을 추가하여 서버 한 대의 성능을 높이는 수직적 확장(Vertical Scalability)을 뜻하는 영어 전문용어는 무엇인가?",
+        answer: "Scaling Up",
+        acceptableAnswers: ["Scaling Up", "Scale Up"],
+        explanation: "Scaling Up(Vertical Scalability)은 새로운 노드를 늘리는 대신 기존 단일 서버에 CPU, 메모리, 디스크 등의 자원을 증설하여 처리 및 저장 용량을 확장하는 방식입니다.",
+        reference: "PDF 38, 40페이지 — 슬라이드 제목: Scaling Up and Scaling Out Storage / Scaling Up: Vertical Scalability"
+      },
+      {
+        id: 9,
+        type: "short",
+        difficulty: "상",
+        question: "하나의 서버를 크게 만드는 대신 범용 하드웨어(Commodity Hardware) 기반의 서버 또는 노드를 추가하여 클러스터를 옆으로 넓혀가며 확장하는 수평적 확장(Horizontal Scalability)을 뜻하는 영어 전문용어는 무엇인가?",
+        answer: "Scaling Out",
+        acceptableAnswers: ["Scaling Out", "Scale Out"],
+        explanation: "Scaling Out(Horizontal Scalability)은 다수의 범용 서버(노드)를 추가하여 전체 시스템의 저장 용량과 처리 성능을 확장하는 방식으로, 빅데이터 스토리지 플랫폼이 주로 채택하는 확장 방식입니다.",
+        reference: "PDF 38, 41, 42페이지 — 슬라이드 제목: Scaling Up and Scaling Out Storage / Scaling Out: Horizontal Scalability"
+      },
+      {
+        id: 10,
+        type: "mcq",
+        difficulty: "상",
+        question: "2026년 8월 17일 발생한 GitHub의 실제 로드밸런싱 장애(Load-balancing failure) 사례에서 드러난 연쇄 장애 발생 과정과 교훈으로 가장 적절한 것은 무엇인가?",
+        options: [
+          "트래픽 피크(Traffic peak)로 로드밸런서(LB) 용량 한계에 도달한 뒤, 재시도(Retries) 버그가 트래픽을 증폭시켜 연쇄 장애(Cascading failures)로 이어졌으며, 로드밸런싱 계층 자체도 확장과 페일오버가 가능해야 함을 보여준다.",
+          "백엔드 데이터베이스의 스토리지 용량이 완전히 소진되어 발생했으며, 로드밸런서 계층은 트래픽을 완벽히 차단하여 영향을 받지 않았다.",
+          "Round-robin 알고리즘 대신 Affinity 알고리즘을 사용했기 때문에 단일 노드로만 요청이 집중되어 장애가 발생했다.",
+          "트래픽 폭주 시 재시도(Retries) 횟수를 무한대로 늘리면 로드밸런서의 포화 상태를 자동으로 해소할 수 있음을 입증했다.",
+          "인터넷 규모의 서비스에서는 로드밸런서 없이 단일 고성능 머신으로 요청을 직접 처리하는 것이 연쇄 장애를 예방하는 최선의 방법이다."
+        ],
+        answer: 0,
+        explanation: "2026년 8월 17일 GitHub 장애 사례에서는 새로운 트래픽 피크가 LB 용량 한계(sidecar + flow limits)에 부딪힌 후 재시도 버그(retry bug)가 트래픽을 증폭시켜 인증·API·Copilot 등의 연쇄 장애(Cascading failures)를 유발했습니다. 핵심 교훈은 로드밸런싱이 트래픽을 분산시키지만 로드밸런싱 계층 자체도 확장(scale) 및 페일오버(fail over)되어야 한다는 것입니다.",
+        reference: "PDF 24페이지 — 슬라이드 제목: When the Load Balancer Becomes the Bottleneck"
+      }
+    ];
+
+    // 상태 변수
+    let userAnswers = new Array(QUESTIONS.length).fill(null); // MCQ: index(0~4), Short: string
+    let isSubmitted = false;
+    let activeIndices = QUESTIONS.map((_, idx) => idx); // 현재 모드에서 풀고 있는 문항 인덱스 목록
+    let currentPos = 0; // activeIndices 내에서의 위치
+    let isReviewMode = false;
+
+    // DOM 요소 참조
+    const modeBadge = document.getElementById("modeBadge");
+    const resultBanner = document.getElementById("resultBanner");
+    const scoreText = document.getElementById("scoreText");
+    const scoreSubText = document.getElementById("scoreSubText");
+    const reviewWrongBtn = document.getElementById("reviewWrongBtn");
+    const progressLabel = document.getElementById("progressLabel");
+    const currentPosLabel = document.getElementById("currentPosLabel");
+    const progressBarFill = document.getElementById("progressBarFill");
+    const qNavGrid = document.getElementById("qNavGrid");
+    const qNumberLabel = document.getElementById("qNumberLabel");
+    const qTypeBadge = document.getElementById("qTypeBadge");
+    const qDiffBadge = document.getElementById("qDiffBadge");
+    const qText = document.getElementById("qText");
+    const mcqContainer = document.getElementById("mcqContainer");
+    const shortContainer = document.getElementById("shortContainer");
+    const shortInput = document.getElementById("shortInput");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const fbStatus = document.getElementById("fbStatus");
+    const fbAnswer = document.getElementById("fbAnswer");
+    const fbExplanation = document.getElementById("fbExplanation");
+    const fbReference = document.getElementById("fbReference");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const submitBtn = document.getElementById("submitBtn");
+
+    // 초기화
+    function init() {
+      shortInput.addEventListener("input", (e) => {
+        if (isSubmitted) return;
+        const qIdx = activeIndices[currentPos];
+        const val = e.target.value;
+        userAnswers[qIdx] = val.trim() === "" ? null : val;
+        updateProgressAndNav();
+      });
+
+      shortInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !isSubmitted) {
+          if (currentPos < activeIndices.length - 1) {
+            nextQuestion();
+          }
+        }
+      });
+
+      renderAll();
+    }
+
+    // 개별 문항 채점 판별 함수
+    function checkCorrect(qIdx) {
+      const q = QUESTIONS[qIdx];
+      const ans = userAnswers[qIdx];
+      if (ans === null || ans === undefined) return false;
+
+      if (q.type === "mcq") {
+        return ans === q.answer;
+      } else {
+        const normalizedUser = String(ans).trim().toLowerCase();
+        if (!normalizedUser) return false;
+        return q.acceptableAnswers.some(
+          (valid) => valid.trim().toLowerCase() === normalizedUser
+        );
+      }
+    }
+
+    // 전체 화면 렌더링
+    function renderAll() {
+      renderQuestion();
+      updateProgressAndNav();
+      updateControls();
+    }
+
+    // 현재 문제 렌더링
+    function renderQuestion() {
+      const qIdx = activeIndices[currentPos];
+      const q = QUESTIONS[qIdx];
+
+      qNumberLabel.textContent = `문제 ${q.id} (전체 ${QUESTIONS.length}문항 중 ${q.id}번)`;
+      qTypeBadge.textContent = q.type === "mcq" ? "5지선다 객관식" : "주관식 (영어 전문용어)";
+
+      qDiffBadge.textContent = `난이도: ${q.difficulty}`;
+      qDiffBadge.className = "badge " + (
+        q.difficulty === "하" ? "diff-easy" :
+        q.difficulty === "중" ? "diff-medium" : "diff-hard"
+      );
+
+      qText.textContent = q.question;
+
+      if (q.type === "mcq") {
+        mcqContainer.style.display = "flex";
+        shortContainer.style.display = "none";
+        mcqContainer.innerHTML = "";
+
+        q.options.forEach((optText, optIdx) => {
+          const item = document.createElement("div");
+          item.className = "option-item";
+
+          const isSelected = userAnswers[qIdx] === optIdx;
+          if (isSelected) item.classList.add("selected");
+
+          if (isSubmitted) {
+            item.classList.add("disabled");
+            if (optIdx === q.answer) {
+              item.classList.add("correct-opt");
+            } else if (isSelected && optIdx !== q.answer) {
+              item.classList.add("wrong-opt");
+            }
+          } else {
+            item.onclick = () => selectOption(optIdx);
+          }
+
+          const numSpan = document.createElement("span");
+          numSpan.className = "opt-num";
+          numSpan.textContent = optIdx + 1;
+
+          const labelSpan = document.createElement("span");
+          labelSpan.className = "opt-label";
+          labelSpan.textContent = optText;
+
+          item.appendChild(numSpan);
+          item.appendChild(labelSpan);
+          mcqContainer.appendChild(item);
+        });
+      } else {
+        mcqContainer.style.display = "none";
+        shortContainer.style.display = "block";
+        shortInput.value = userAnswers[qIdx] !== null ? userAnswers[qIdx] : "";
+        shortInput.disabled = isSubmitted;
+      }
+
+      // 제출 전에는 정답/해설 절대 숨김
+      if (isSubmitted) {
+        const correct = checkCorrect(qIdx);
+        feedbackBox.className = "feedback-box visible " + (correct ? "correct" : "wrong");
+        fbStatus.textContent = correct ? "✓ 정답입니다! (+10점)" : "✗ 오답입니다. (0점)";
+
+        const correctText = q.type === "mcq"
+          ? `${q.answer + 1}번 — ${q.options[q.answer]}`
+          : q.answer;
+        const userText = userAnswers[qIdx] === null || String(userAnswers[qIdx]).trim() === ""
+          ? "(미입력)"
+          : (q.type === "mcq" ? `${userAnswers[qIdx] + 1}번` : userAnswers[qIdx]);
+
+        fbAnswer.innerHTML = `<strong>정답:</strong> ${correctText} &nbsp;|&nbsp; <strong>내 답안:</strong> ${userText}`;
+        fbExplanation.innerHTML = `<strong>해설:</strong> ${q.explanation}`;
+        fbReference.textContent = `출제 근거: ${q.reference}`;
+      } else {
+        feedbackBox.className = "feedback-box";
+      }
+    }
+
+    // 객관식 보기 선택
+    function selectOption(optIdx) {
+      if (isSubmitted) return;
+      const qIdx = activeIndices[currentPos];
+      userAnswers[qIdx] = optIdx;
+      renderQuestion();
+      updateProgressAndNav();
+    }
+
+    // 진행률 및 상단 번호 버튼 업데이트
+    function updateProgressAndNav() {
+      const totalInMode = activeIndices.length;
+      const answeredCount = activeIndices.filter((qIdx) => {
+        const val = userAnswers[qIdx];
+        return val !== null && String(val).trim() !== "";
+      }).length;
+
+      const percent = Math.round((answeredCount / totalInMode) * 100);
+      progressLabel.textContent = `답변 진행률: ${answeredCount} / ${totalInMode} 문항 (${percent}%)`;
+      currentPosLabel.textContent = `현재 위치: ${currentPos + 1} / ${totalInMode}`;
+      progressBarFill.style.width = `${percent}%`;
+
+      qNavGrid.innerHTML = "";
+      activeIndices.forEach((qIdx, pos) => {
+        const btn = document.createElement("button");
+        btn.className = "q-nav-btn";
+        btn.textContent = QUESTIONS[qIdx].id;
+
+        const hasAnswer = userAnswers[qIdx] !== null && String(userAnswers[qIdx]).trim() !== "";
+        if (isSubmitted) {
+          btn.classList.add(checkCorrect(qIdx) ? "correct-nav" : "wrong-nav");
+        } else if (hasAnswer) {
+          btn.classList.add("answered");
+        }
+
+        if (pos === currentPos) {
+          btn.classList.add("active");
+        }
+
+        btn.onclick = () => {
+          currentPos = pos;
+          renderAll();
+        };
+
+        qNavGrid.appendChild(btn);
+      });
+    }
+
+    // 이전/다음/제출 버튼 상태 업데이트
+    function updateControls() {
+      prevBtn.disabled = currentPos === 0;
+      nextBtn.disabled = currentPos === activeIndices.length - 1;
+      submitBtn.disabled = isSubmitted;
+      submitBtn.textContent = isSubmitted ? "채점 완료" : "제출 및 자동 채점";
+    }
+
+    function prevQuestion() {
+      if (currentPos > 0) {
+        currentPos--;
+        renderAll();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentPos < activeIndices.length - 1) {
+        currentPos++;
+        renderAll();
+      }
+    }
+
+    // 제출 및 자동 채점
+    function submitQuiz() {
+      if (isSubmitted) return;
+
+      const unanswered = activeIndices.filter((qIdx) => {
+        const val = userAnswers[qIdx];
+        return val === null || String(val).trim() === "";
+      });
+
+      if (unanswered.length > 0) {
+        const proceed = confirm(
+          `아직 답변하지 않은 문항이 ${unanswered.length}개 있습니다.
+그대로 제출하고 채점하시겠습니까?`
+        );
+        if (!proceed) return;
+      }
+
+      isSubmitted = true;
+
+      // 점수 계산 (전체 10문항 기준 각 10점 = 100점 만점)
+      let totalCorrect = 0;
+      QUESTIONS.forEach((_, idx) => {
+        if (checkCorrect(idx)) totalCorrect++;
+      });
+
+      const totalScore = totalCorrect * 10;
+      const totalWrong = QUESTIONS.length - totalCorrect;
+
+      scoreText.textContent = `총점: ${totalScore}점 / 100점`;
+      scoreSubText.textContent = isReviewMode
+        ? `오답 복습 완료 · 전체 누적 정답 ${totalCorrect}문항 / 오답 ${totalWrong}문항`
+        : `정답 ${totalCorrect}문항 (각 10점) · 오답 ${totalWrong}문항`;
+
+      reviewWrongBtn.style.display = totalWrong > 0 ? "inline-block" : "none";
+      resultBanner.classList.add("visible");
+
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // 틀린 문제만 다시 풀기 (오답 복습 모드)
+    function startWrongReview() {
+      const wrongIndices = [];
+      QUESTIONS.forEach((_, idx) => {
+        if (!checkCorrect(idx)) {
+          wrongIndices.push(idx);
+          userAnswers[idx] = null; // 틀린 문제의 기존 오답 초기화
+        }
+      });
+
+      if (wrongIndices.length === 0) {
+        alert("틀린 문제가 없습니다!");
+        return;
+      }
+
+      isReviewMode = true;
+      isSubmitted = false;
+      activeIndices = wrongIndices;
+      currentPos = 0;
+
+      modeBadge.textContent = `오답 복습 모드 (${wrongIndices.length}문항)`;
+      modeBadge.classList.add("review");
+      resultBanner.classList.remove("visible");
+
+      renderAll();
+    }
+
+    // 전체 초기화
+    function resetQuiz() {
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      isSubmitted = false;
+      isReviewMode = false;
+      activeIndices = QUESTIONS.map((_, idx) => idx);
+      currentPos = 0;
+
+      modeBadge.textContent = "전체 모의고사 모드";
+      modeBadge.classList.remove("review");
+      resultBanner.classList.remove("visible");
+
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    init();
+  </script>
+</body>
+</html>
